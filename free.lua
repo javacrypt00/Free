@@ -59,7 +59,7 @@ local SecretFishList = {
     "Runic Enchant Stone", "Frogalloon", "Coral Whale", "Flame Tyrant", "Withering Core",
     "Sea Eater", "Thunderzilla", "Iridesca", "Frostbite Leviathan", "Fluorivane",
     "Cerulean Dragon", "Machodon", "Scorching Veinmaw", "Crystalline Behemoth",
-    "Frostmoon Whale", "Crystal Goliath", "Eggy Enchant Stone", "Dark Megalodon",
+    "Frostmoon Whale", "Crystal Goliath", "Eggy Enchant Stone", "Dark Megalodon", "Elparty Gran Maja",
     "Elemental Tempestray", "Glacial Serpent", "Caustic Maw", "Coral Reaper", "Soulwake Express", "Dawnbringer Betta", "Steamforged Whale", "Seraphyrion", "Outhbreaker Dragonfish",
     "Sunken Hadalith", "Trench Warden", "Caeruleum Razerback", "Two-headed shark", "Ragnarex", "Mawsoleum", "Sweettooth gourdling", "Soulveil Koi", "Midnight Blue Wildes Shark", "Sky Blue Talon Shark",
     "Colossal Shipwreck Crab", "Astrelle", "Moonwake Ray", "Astralune", "Starglass Guardian", "Pelagon", "Crimson Dreadtusk", "Riftborn Arowana", "Gigabyte", "Jellybeam", "Vineyard Kraken",
@@ -213,6 +213,7 @@ local FishChanceData = {
     ["Dawnbringer Betta"] = "1 in 1.25M",
     ["Steamforged Whale"] = "1 in 5.5M",
     ["Seraphyrion"] = "1 in 35M",
+    ["Elparty Gran Maja"] = "1 in 4M",
 }
 
 local NP = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/"
@@ -329,6 +330,7 @@ local FishImageURL = {
     ["Steamforged Whale"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/138.png",
     ["Seraphyrion"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/139.png",
     ["Ruby Gemstone"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/2.png",
+     ["Elparty Gran Maja"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6287.PNG",
 
 }
 local FishImageURLLower = {}
