@@ -59,22 +59,22 @@ local SecretFishList = {
     "Runic Enchant Stone", "Frogalloon", "Coral Whale", "Flame Tyrant", "Withering Core",
     "Sea Eater", "Thunderzilla", "Iridesca", "Frostbite Leviathan", "Fluorivane",
     "Cerulean Dragon", "Machodon", "Scorching Veinmaw", "Crystalline Behemoth",
-    "Frostmoon Whale", "Crystal Goliath", "Eggy Enchant Stone", "Dark Megalodon", "Elparty Gran Maja",
-    "Elemental Tempestray", "Glacial Serpent", "Caustic Maw", "Coral Reaper", "Soulwake Express", "Dawnbringer Betta", "Steamforged Whale", "Seraphyrion", "Outhbreaker Dragonfish",
+    "Frostmoon Whale", "Crystal Goliath", "Eggy Enchant Stone", "Dark Megalodon", "Elparty Gran Maja", "Snowdrift Whale", "Gingerbread Whaleshark", "Snowglobe Sea Turtle", "Gingersnapper",
+    "Elemental Tempestray", "Glacial Serpent", "Caustic Maw", "Coral Reaper", "Soulwake Express", "Dawnbringer Betta", "Steamforged Whale", "Seraphyrion", "Outhbreaker Dragonfish", "Pressurized King Crab",
     "Sunken Hadalith", "Trench Warden", "Caeruleum Razerback", "Two-headed shark", "Ragnarex", "Mawsoleum", "Sweettooth gourdling", "Soulveil Koi", "Midnight Blue Wildes Shark", "Sky Blue Talon Shark",
-    "Colossal Shipwreck Crab", "Astrelle", "Moonwake Ray", "Astralune", "Starglass Guardian", "Pelagon", "Crimson Dreadtusk", "Riftborn Arowana", "Gigabyte", "Jellybeam", "Vineyard Kraken",
-    "Pyrocoil", "Stormshell Brute", "Wintertusk Mammofin", "Elemental Hydra", "Overlord Hydra", "Tribunal Withering core", "Ashen Kingfish", "Everbloom", "Mr Money Bags", "Velobyte", "Cenobyte.EXE", "Shellshock X", "Spiritborn Axolotl",
+    "Colossal Shipwreck Crab", "Astrelle", "Moonwake Ray", "Astralune", "Starglass Guardian", "Pelagon", "Crimson Dreadtusk", "Riftborn Arowana", "Gigabyte", "Jellybeam", "Vineyard Kraken", "Reefborn Monarch", "Icebreaker Nessie",
+    "Pyrocoil", "Stormshell Brute", "Wintertusk Mammofin", "Elemental Hydra", "Overlord Hydra", "Tribunal Withering core", "Ashen Kingfish", "Everbloom", "Mr Money Bags", "Velobyte", "Cenobyte.EXE", "Shellshock X", "Spiritborn Axolotl", "Voidspire Core", "Yule Greench",
 }
 
 local ForgottenList = {
-    "Sea Eater", "Thunderzilla", "Iridesca", "Frostbite Leviathan", "Fluorivane", "Mawsoleum", "Soulwake express", "Seraphyrion",
+    "Sea Eater", "Thunderzilla", "Iridesca", "Frostbite Leviathan", "Fluorivane", "Mawsoleum", "Soulwake express", "Seraphyrion", "Gingersnapper",
     "Cerulean Dragon", "Crystalline Behemoth", "Trench Warden", "Ragnarex", "Astralune", "Crimson Dreadtusk", "Elemental Hydra", "Overlord Hydra", "Everbloom","Cenobyte.EXE",
 }
 
 local MutasiList = {
-    "Noob", "Fairy Dust", "Holographic", "Gemstone", "Fire", "Color Burn",
+    "Noob", "Fairy Dust", "Holographic", "Gemstone", "Fire", "Color Burn", "Gingerbread", "Jolly",
     "BloodMoon", "Binary", "Lightning", "Disco", "Festive", "Radioactive", "Moon Fragment", "Abyssal", "Cosmic", "Equinox", "Glitch",
-    "Elemental", "Solar", "1x1x1", "Artic frost", "8-Bit", "Haunted",
+    "Elemental", "Solar", "1x1x1", "Artic frost", "Arctic Frost", "8-Bit", "Haunted", "DuskBreaker", "Judgement", "Wrapping Paper",
 }
 
 -- whitelist nama spesies yang ke-false-positive kedetect sebagai mutasi (dibuang dulu sebelum scan mutasi)
@@ -157,7 +157,7 @@ local FishChanceData = {
     ["Blocky Lochness Monster"]   = "1 in 3M",
     ["Frostbite Leviathan"]       = "1 in 12M",
     ["Aurelion"]                  = "1 in 3M",
-    ["Runic Enchant Stone"]       = "1 in 700k",
+    ["Runic Enchant Stone"]       = "1 in 500k",
     ["Frogalloon"]                = "1 in 1.5M",
     ["Fluorivane"]                = "1 in 15M",
     ["Coral Whale"]               = "1 in 2M",
@@ -213,7 +213,16 @@ local FishChanceData = {
     ["Dawnbringer Betta"] = "1 in 1.25M",
     ["Steamforged Whale"] = "1 in 5.5M",
     ["Seraphyrion"] = "1 in 35M",
+    ["Pressurized King Crab"] = "1 in 1.15M",
     ["Elparty Gran Maja"] = "1 in 4M",
+    ["Reefborn Monarch"] = "1 in 4M",
+    ["Voidspire Core"] = "1 in 6.5M",
+    ["Gingerbread Whaleshark"] = "1 in 750k",
+    ["Snowdrift Whale"] = "1 in 750K",
+    ["Snowglobe Sea Turtle"] = "1 in 1.75M",
+    ["Gingersnapper"] = "1 in 20M",
+    ["Yule Greench"] = "1 in 1M",
+    ["Icebreaker Nessie"] = "1 in 5M",
 }
 
 local NP = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/"
@@ -282,7 +291,6 @@ local FishImageURL = {
     ["Broken Heart Nessie"]      = NP .. "bg_brokenheartnessie.png",
     ["Leviathan"]                = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/semangat%20kt%20w%20teh.png",
     ["Rainbow Comet Shark"]      = "https://raw.githubusercontent.com/revkatomy-max/asset-id/main/Rainbow%20Comet%20Shark.png",
-    ["Ruby Gemstone"]            = "https://raw.githubusercontent.com/revkatomy-max/pisit-image/main/1.png",
     ["Glacial Serpent"]          = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/bg_glacial.png",
     ["Machodon"]                 = "https://raw.githubusercontent.com/revkatomy-max/pisit-image/main/42.png",
     ["Crystal"]                  = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/bg_crystal.png",
@@ -330,9 +338,19 @@ local FishImageURL = {
     ["Steamforged Whale"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/138.png",
     ["Seraphyrion"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/139.png",
     ["Ruby Gemstone"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/2.png",
-     ["Elparty Gran Maja"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6287.PNG",
+    ["Pressurized King Crab"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6083.PNG",
+    ["Elparty Gran Maja"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6287.PNG",
+    ["Reefborn Monarch"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6532.PNG",
+    ["Voidspire Core"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6577.PNG",
+    ["Gingerbread Whaleshark"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6789.PNG",
+    ["Snowdrift Whale"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6788.PNG",
+    ["Snowglobe Sea Turtle"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_6790.PNG",
+    ["Gingersnapper"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_20261220_171600_583.png",
+    ["Yule Greench"] = "https://raw.githubusercontent.com/revkatomy-max/new-pisit-image/main/IMG_20261220_171558_781.png",
+    ["Icebreaker Nessie"] = "https://raw.githubusercontent.com/revkatomy-max/asset-id/main/noFilter.png",
 
 }
+
 local FishImageURLLower = {}
 for k, v in pairs(FishImageURL) do FishImageURLLower[string.lower(k)] = v end
 
