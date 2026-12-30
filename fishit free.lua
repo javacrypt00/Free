@@ -44,6 +44,8 @@ local TierColors = {
     Clan      = 5793266,
 }
 
+local BIG_IMAGE = true -- gambar ikan ukuran besar
+
 local TierEnabled = { Secret = true, Forgotten = true, Ruby = true, Legendary = true, Mythic = true }
 
 -- ============================================================
@@ -393,7 +395,7 @@ local function BuildEmbed(title, description, color, fields, thumbUrl, footerTag
         description = Cut(description or "", 4000),
         color       = color,
         fields      = fields,
-        footer      = { text = (footerTag or BRAND_FOOTER_TEXT) .. " | " .. os.date("%d/%m/%Y %H:%M:%S") },
+        footer      = { text = footerTag or BRAND_FOOTER_TEXT },
         timestamp   = os.date("!%Y-%m-%dT%H:%M:%SZ"),
         author      = { name = BRAND_NAME, icon_url = BRAND_ICON ~= "" and BRAND_ICON or nil },
     }
@@ -519,6 +521,14 @@ local function Classify(fishName)
     if f then return f.tier, f.name, f.image, f.chance end
 end
 
+-- teks di depan nama dasar ikan dianggap mutasi
+local function GetMutation(fishName, baseName)
+    local s = string.lower(fishName):find(string.lower(baseName), 1, true)
+    if not s then return nil end
+    local prefix = Trim(fishName:sub(1, s - 1))
+    return prefix ~= "" and prefix or nil
+end
+
 local function CheckAndSend(rawMsg)
     if not SCRIPT_ACTIVE or not string.lower(rawMsg):find("obtained", 1, true) then return end
     local data = ParseChat(rawMsg)
@@ -538,7 +548,14 @@ local function CheckAndSend(rawMsg)
     local fields = { Field("Pemain", data.player), Field("Ikan", data.fish), Field("Berat", data.weight) }
     if tier ~= "Ruby" and tier ~= "Legendary" then table.insert(fields, Field("Chance", chance or "Unknown")) end
 
-    Send(Pick(WEBHOOK_FISH), BuildEmbed(TierTitles[tier] or TierTitles.Secret, "", TierColors[tier] or TierColors.Secret, fields, image),
+    local mutation = tier ~= "Legendary" and GetMutation(data.fish, baseName)
+    if mutation then table.insert(fields, Field("Mutasi", mutation)) end
+
+    local embed = BuildEmbed(TierTitles[tier] or TierTitles.Secret, "", TierColors[tier] or TierColors.Secret, fields,
+        (not BIG_IMAGE) and image or nil)
+    if BIG_IMAGE and image then embed.image = { url = image } end
+
+    Send(Pick(WEBHOOK_FISH), embed,
         tier == "Forgotten" and ROLE_FORGOTTEN or nil)
 end
 
@@ -829,7 +846,7 @@ local function SaveConfig()
         writefile(CONFIG_FILE, HttpService:JSONEncode({
             webhook_join = WEBHOOK_URL, webhook_fish = WEBHOOK_FISH,
             webhook_checkplayer = WEBHOOK_CHECKPLAYER, webhook_clan = WEBHOOK_CLAN,
-            role_forgotten = ROLE_FORGOTTEN, tiers = TierEnabled,
+            role_forgotten = ROLE_FORGOTTEN, tiers = TierEnabled, big_image = BIG_IMAGE,
         }))
     end)
 end
@@ -883,7 +900,9 @@ local function Flash(btn, text, seconds)
     local old = btn:GetAttribute("Label") or btn.Text
     btn:SetAttribute("Label", old)
     btn.Text = text
-    task.delay(seconds or 1.5, function() btn.Text = old end)
+    task.delay(seconds or 1.5, function()
+        if btn.Text == text then btn.Text = old end
+    end)
 end
 
 local function IsPress(input)
@@ -920,6 +939,8 @@ local function CreateMainUI(gui)
             if saved.tiers[k] ~= nil then TierEnabled[k] = saved.tiers[k] == true end
         end
     end
+
+    if saved and saved.big_image ~= nil then BIG_IMAGE = saved.big_image == true end
 
     local frame = New("Frame", {
         Name = "Main", Size = UDim2.new(0, 300, 0, 340), AnchorPoint = Vector2.new(0.5, 0.5),
@@ -1015,6 +1036,11 @@ local function CreateMainUI(gui)
             if saveEnabled and SCRIPT_ACTIVE then SaveConfig() end
         end)
     end
+
+    Toggle("Gambar Besar", BIG_IMAGE, function(v)
+        BIG_IMAGE = v
+        if saveEnabled and SCRIPT_ACTIVE then SaveConfig() end
+    end)
 
     Header("Alat")
     local testBtn   = Next(Button(content, "TEST WEBHOOK", UDim2.new(1, 0, 0, 28)))
